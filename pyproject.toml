@@ -1,0 +1,41 @@
+[project]
+name = "con2phys"
+version = "0.1.0"
+description = "Analysis of con2phys electrophysiology sessions."
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [{ name = "Georg Raiser", email = "georg.raiser@internationalbrainlab.org" }]
+dependencies = [
+    "numpy>=2",
+    "pandas>=2",
+    "pynapple>=0.11",
+    "matplotlib",
+    "ipykernel",
+    "seaborn>=0.13.2",
+    "tqdm>=4.70.1",
+    "scikit-learn>=1.9.1",
+    "networkx>=3.7",
+    "statsmodels>=0.15.0",
+    "pyarrow>=26.0.1",
+    "fastparquet>=2026.11.0",
+    "scipy>=1.18.1",
+    "joblib>=1.6.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Import name is set by this folder, not by the repository folder name.
+[tool.hatch.build.targets.wheel]
+packages = ["src/con2phys"]
+
+[tool.ruff]
+line-length = 100
+ignore = ["C408","I001","F401"]
+
+[dependency-groups]
+dev = [
+    "pypdf>=7.2.0",
+    "ruff>=0.16.8",
+]
